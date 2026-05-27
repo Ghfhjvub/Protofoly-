@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hassan Mustafa - Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700&family=Orbitron:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- المتغيرات الأساسية للأنماط (Themes) --- */
+        :root[data-theme="dark"] {
+            --bg-primary: #0a0b10;
+            --bg-surface: rgba(20, 22, 37, 0.6);
+            --border-color: rgba(0, 242, 254, 0.15);
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --neon-blue: #00f2fe;
+            --neon-pink: #9b51e0;
+            --shadow-glow: 0 0 15px rgba(0, 242, 254, 0.6);
+            --card-bg: rgba(255, 255, 255, 0.03);
+        }
+        :root[data-theme="light"] {
+            --bg-primary: #f8fafc;
+            --bg-surface: rgba(255, 255, 255, 0.7);
+            --border-color: rgba(15, 23, 42, 0.1);
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --neon-blue: #0284c7;
+            --neon-pink: #7c3aed;
+            --shadow-glow: 0 0 10px rgba(2, 132, 199, 0.3);
+            --card-bg: rgba(15, 23, 42, 0.02);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            transition: background 0.3s, color 0.3s, border-color 0.3s;
+        }
+
+        body {
+            font-family: 'Cairo', 'Poppins', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 85%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* --- الهيدر وبار التنقل --- */
+        header {
+            background: var(--bg-surface);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+            position: ;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        /* لوقو النيون الوامض */
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 300;
+            font-size: 1.4rem;
+            letter-spacing: 2px;
+            color: var(--neon-blue);
+            text-shadow: var(--shadow-glow);
+            animation: blink 4s infinite;
+            text-decoration: none;
+        }
+
+        @keyframes blink {
+            0%, 70%, 74%, 78%, 100% {
+                opacity: 1;
+                text-shadow: var(--shadow-glow);
+            }
+            72%, 76% {
+                opacity: 0.2;
+                text-shadow: none;
+            }
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            list-style: none;
+        }
+
+        .nav-btn {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-family: 'Cairo', sans-serif;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-btn:hover {
+            background: var(--neon-blue);
+            color: #000;
+            box-shadow: var(--shadow-glow);
+            border-color: var(--neon-blue);
+        }
+
+        .whatsapp-btn {
+            background: rgba(37, 211, 102, 0.15);
+            border-color: #25D366;
+            color: #25D366;
+        }
+        .whatsapp-btn:hover {
+            background: #25D366;
+            color: #fff;
+            box-shadow: 0 0 15px rgba(37, 211, 102, 0.5);
+            border-color: #25D366;
+        }
+
+        /* --- قسم البروفايل الشخصي (Hero) --- */
+        .hero {
+            padding: 150px 0 60px 0;
+            text-align: center;
+        }
+
+        .profile-img {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            border: 3px solid var(--neon-blue);
+            box-shadow: var(--shadow-glow);
+            object-fit: cover;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* --- الأقسام العامة --- */
+        section {
+            padding: 80px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: var(--neon-pink);
+            margin: 10px auto 0 auto;
+            border-radius: 2px;
+        }
+
+        /* --- قسم لغات البرمجة --- */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .skill-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 30px;
+            border-radius: 15px;
+            backdrop-filter: blur(5px);
+            text-align: center;
+        }
+
+        .skill-card i {
+            font-size: 3rem;
+            color: var(--neon-blue);
+            margin-bottom: 20px;
+        }
+
+        .skill-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+        }
+
+        .skill-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            text-align: justify;
+        }
+
+        /* --- قسم فريق العمل --- */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .team-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 15px;
+            overflow: hidden;
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        .team-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 15px;
+            border: 2px solid var(--neon-pink);
+        }
+
+        .team-card h3 {
+            margin-bottom: 5px;
+        }
+
+        .team-card .role {
+            color: var(--neon-blue);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .team-card p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* --- قسم معرض الأعمال --- */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+        }
+
+        .portfolio-item {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            height: 220px;
+        }
+
+        .portfolio-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .portfolio-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .portfolio-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(10, 11, 16, 0.8);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .portfolio-item:hover .portfolio-overlay {
+            opacity: 1;
+        }
+
+        /* --- قسم التعليقات ديناميكي --- */
+        .comment-box {
+            max-width: 700px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 30px;
+            border-radius: 15px;
+        }
+
+        .comment-form textarea, .comment-form input {
+            width: 100%;
+            background: rgba(0,0,0,0.2);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            font-family: inherit;
+        }
+
+        .comments-display {
+            margin-top: 30px;
+            max-height: 300px;
+            overflow-y: auto;
+            border-top: 1px solid var(--border-color);
+            padding-top: 20px;
+        }
+
+        .single-comment {
+            background: rgba(255,255,255,0.02);
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border-right: 4px solid var(--neon-blue);
+        }
+
+        .single-comment h4 {
+            font-size: 0.95rem;
+            color: var(--neon-blue);
+            margin-bottom: 5px;
+        }
+
+        /* --- الفوتر المحترف --- */
+        footer {
+            background: #05060a;
+            color: #fff;
+            padding: 40px 0;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-links a {
+            color: #fff;
+            font-size: 1.5rem;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: var(--neon-blue);
+        }
+
+        /* --- النوافذ المنبثقة (Modals) --- */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(5px);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: var(--bg-primary);
+            border: 1px solid var(--neon-blue);
+            padding: 40px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 400px;
+            position: relative;
+            box-shadow: var(--shadow-glow);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+
+        /* --- التوافق مع الاتجاهات (RTL / LTR) --- */
+        html[dir="ltr"] .nav-container {
+            flex-direction: row-reverse;
+        }
+        html[dir="ltr"] .nav-menu {
+            flex-direction: row-reverse;
+        }
+        html[dir="ltr"] .single-comment {
+            border-right: none;
+            border-left: 4px solid var(--neon-blue);
+        }
+
+        @media (max-width: 768px) {
+            .nav-container { flex-direction: column; gap: 15px; }
+            .nav-menu { flex-wrap: wrap; justify-content: center; }
+            .footer-content { flex-direction: column; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container nav-container">
+            <div class="nav-actions">
+                <ul class="nav-menu">
+                    <li><button class="nav-btn whatsapp-btn" onclick="openWhatsApp()"><i class="fab fa-whatsapp"></i> <span data-i18n="nav-support">خدمة العملاء</span></button></li>
+                    <li><button class="nav-btn" onclick="toggleModal('loginModal')"><i class="fas fa-sign-in-alt"></i> <span data-i18n="nav-login">تسجيل دخول</span></button></li>
+                    <li><button class="nav-btn" onclick="toggleModal('registerModal')"><i class="fas fa-user-plus"></i> <span data-i18n="nav-register">إنشاء حساب جديد</span></button></li>
+                    <li><button class="nav-btn" onclick="toggleTheme()"><i class="fas fa-moon"></i> <span data-i18n="nav-theme">الوضع الداكن</span></button></li>
+                    <li><button class="nav-btn" onclick="toggleLanguage()"><i class="fas fa-globe"></i> <span data-i18n="nav-lang">EN</span></button></li>
+                </ul>
+            </div>
+            <a href="#" class="logo">HASSAN MUSTAFA</a>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <img src="1.png" alt="Hassan Mustafa" class="profile-img" id="profileImage">
+            <h1 data-i18n="hero-name">حسن مصطفى</h1>
+            <p data-i18n="hero-title">مبرمج مواقع إلكترونية ومهندس تقنية معلومات</p>
+            <p style="margin-top: 15px; font-size: 1rem;" data-i18n="hero-desc">لدي خبرة عميقة في بناء وتطوير المنصات الرقمية المتكاملة، أمتلك العديد من لغات وتقنيات البرمجة الحديثة التي تمكنني من تحويل الأفكار المعقدة إلى واجهات تفاعلية سلسة وأنظمة قوية.</p>
+        </div>
+    </section>
+
+    <section id="skills">
+        <div class="container">
+            <h2 class="section-title" data-i18n="skills-title">لغات البرمجة والتقنيات</h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <i class="fab fa-html5" style="color: #e34c26;"></i>
+                    <h3>HTML5</h3>
+                    <p data-i18n="desc-html">هي حجر الأساس ولغة الهيكلة القياسية لكل مواقع الإنترنت. تمنح الموقع البنية التنظيمية الأساسية عبر توزيع العناصر مثل النصوص، الصور، النوافذ والقوائم، مما يسمح لمحركات البحث بفهم محتوى الصفحات وتصنيفها بشكل دقيق ومهني.</p>
+                </div>
+                <div class="skill-card">
+                    <i class="fab fa-css3-alt" style="color: #264de4;"></i>
+                    <h3>CSS3</h3>
+                    <p data-i18n="desc-css">لغة التصميم والتنسيق المسؤولية عن المظهر البصري الكامل للموقع. تُستخدم لتحديد الألوان، الخطوط، الخلفيات، والتخطيطات المعقدة. تتيح إضافة تأثيرات الحركة المتطورة، التجاوب الكامل مع الهواتف الذكية، وتطبيق واجهات النيون الزجاجية الاحترافية.</p>
+                </div>
+                <div class="skill-card">
+                    <i class="fab fa-js" style="color: #f7df1e;"></i>
+                    <h3>JavaScript</h3>
+                    <p data-i18n="desc-js">عصب التفاعلية والحيوية في المواقع الحديثة. تُستخدم لبرمجة العمليات والمنطق البرمجي داخل المتصفح، مثل النوافذ المنبثقة، وتغيير الأنماط والألوان حياً بدون إعادة تحميل الصفحة، ومعالجة البيانات وإرسالها واستقبالها ديناميكياً من الخوادم.</p>
+                </div>
+                <div class="skill-card">
+                    <img src="https://raw.githubusercontent.com/isocpp/logos/master/cpp_logo.svg" style="width: 48px; height: 48px; margin-bottom: 20px;" alt="C++">
+                    <h3>C++</h3>
+                    <p data-i18n="desc-cpp">من أقوى اللغات البرمجية الهيكلية عالية الأداء. تُستخدم في تطوير الأنظمة المعقدة، محركات الألعاب، وتطبيقات سطح المكتب المتطورة. تمنح المبرمج تحكماً كاملاً في الذاكرة وموارد الجهاز، وهي ركيزة أساسية لفهم هندسة البرمجيات والمنطق البرمجي الصلب.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="team">
+        <div class="container">
+            <h2 class="section-title" data-i18n="team-title">شركاء النجاح وفريق العمل</h2>
+            <div class="team-grid">
+                <div class="team-card">
+                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80" alt="فاطمة علي" class="team-img">
+                    <h3>فاطمة علي</h3>
+                    <div class="role" data-i18n="role-designer">مصممة واجهات UI/UX</div>
+                    <p data-i18n="desc-member1">تمتلك خبرة واسعة في تصميم رحلة المستخدم وبناء الواجهات السلكية (Wireframes) باستخدام Figma، تتقن لغات HTML و CSS لضمان توافق التصاميم مع التطوير.</p>
+                </div>
+                <div class="team-card">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=300&q=80" alt="أحمد عمر" class="team-img">
+                    <h3>أحمد عمر</h3>
+                    <div class="role" data-i18n="role-backend">مطور خوادم وقواعد بيانات</div>
+                    <p data-i18n="desc-member2">متخصص في بناء البنية التحتية والـ APIs السريعة والمؤمنة. يمتلك مهارات احترافية في التعامل مع لغات C++ و Python و قواعد البيانات لإدارة الأنظمة الكبيرة.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="portfolio">
+        <div class="container">
+            <h2 class="section-title" data-i18n="portfolio-title">مواقع إلكترونية ملهمة</h2>
+            <div class="portfolio-grid">
+                <div class="portfolio-item">
+                    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=500&q=80" alt="موقع تجارة">
+                    <div class="portfolio-overlay">
+                        <h3 style="color:var(--neon-blue)">E-Commerce Platform</h3>
+                        <p style="color:#fff; font-size: 0.85rem; margin-top:5px;">واجهة متجر إلكتروني ذكي عالي الأداء ومتكامل تماماً.</p>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <img src="https://images.unsplash.com/photo-1508921912186-1d1a45ebb3c1?auto=format&fit=crop&w=500&q=80" alt="موقع لوحة تحكم">
+                    <div class="portfolio-overlay">
+                        <h3 style="color:var(--neon-blue)">Admin Dashboard</h3>
+                        <p style="color:#fff; font-size: 0.85rem; margin-top:5px;">لوحة تحكم احترافية لمراقبة البيانات وإدارتها حياً.</p>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=500&q=80" alt="موقع بيانات">
+                    <div class="portfolio-overlay">
+                        <h3 style="color:var(--neon-blue)">Cyberpunk Portfolio</h3>
+                        <p style="color:#fff; font-size: 0.85rem; margin-top:5px;">تصميم مستقبلي باستخدام ألوان النيون والتأثيرات الزجاجية الحركية.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="comments">
+        <div class="container">
+            <h2 class="section-title" data-i18n="comments-title">آراء وتعليقات الزوار</h2>
+            <div class="comment-box">
+                <form class="comment-form" id="commentForm" onsubmit="addComment(event)">
+                    <input type="text" id="commenterName" placeholder="اسمك الكريم" required data-i18n-holder="holder-name">
+                    <textarea id="commentText" rows="4" placeholder="اكتب تعليقك هنا ليراه الجميع..." required data-i18n-holder="holder-text"></textarea>
+                    <button type="submit" class="nav-btn" style="width: 100%; justify-content: center;" data-i18n="btn-comment">إرسال التعليق</button>
+                </form>
+                <div class="comments-display" id="commentsDisplay">
+                    <div class="single-comment">
+                        <h4>محمد زين العابدين</h4>
+                        <p style="font-size:0.9rem; color:var(--text-muted)">تصميم الموقع المستقبلي والنيون رائع جداً، وتنسيق الأكواد يوحي بخبرة برمجية عالية. بالتوفيق يا حسن!</p>
+                    </div>
+                    <div class="single-comment">
+                        <h4>سارة المهدي</h4>
+                        <p style="font-size:0.9rem; color:var(--text-muted)">أعجبني جداً سلاسة الانتقال بين اللغات والوضع الليلي الخفيف والداكن. عمل احترافي متميز.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container footer-content">
+            <p>&copy; 2026 Hassan Mustafa. All Rights Reserved.</p>
+            <div class="social-links">
+                <a href="https://github.com" target="_blank"><i class="fab fa-github"></i></a>
+                <a href="https://linkedin.com" target="_blank"><i class="fab fa-linkedin"></i></a>
+                <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook"></i></a>
+                <a href="https://twitter.com" target="_blank"><i class="fab fa-twitter"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="toggleModal('loginModal')">&times;</span>
+            <h3 style="margin-bottom: 20px; text-align: center;" data-i18n="modal-login-title">تسجيل الدخول</h3>
+            <form onsubmit="event.preventDefault(); alert('تم تسجيل الدخول بنجاح! (محاكاة)'); toggleModal('loginModal');">
+                <input type="email" placeholder="البريد الإلكتروني" required style="width:100%; padding:10px; margin-bottom:15px; background:rgba(0,0,0,0.1); border:1px solid var(--border-color); color:var(--text-main); border-radius:5px;">
+                <input type="password" placeholder="كلمة المرور" required style="width:100%; padding:10px; margin-bottom:20px; background:rgba(0,0,0,0.1); border:1px solid var(--border-color); color:var(--text-main); border-radius:5px;">
+                <button type="submit" class="nav-btn" style="width:100%; justify-content:center;" data-i18n="modal-login-btn">دخول</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal" id="registerModal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="toggleModal('registerModal')">&times;</span>
+            <h3 style="margin-bottom: 20px; text-align: center;" data-i18n="modal-reg-title">إنشاء حساب جديد</h3>
+            <form onsubmit="event.preventDefault(); alert('تم إنشاء الحساب بنجاح! (محاكاة)'); toggleModal('registerModal');">
+                <input type="text" placeholder="الاسم الكامل" required style="width:100%; padding:10px; margin-bottom:15px; background:rgba(0,0,0,0.1); border:1px solid var(--border-color); color:var(--text-main); border-radius:5px;">
+                <input type="email" placeholder="البريد الإلكتروني" required style="width:100%; padding:10px; margin-bottom:15px; background:rgba(0,0,0,0.1); border:1px solid var(--border-color); color:var(--text-main); border-radius:5px;">
+                <input type="password" placeholder="كلمة المرور" required style="width:100%; padding:10px; margin-bottom:20px; background:rgba(0,0,0,0.1); border:1px solid var(--border-color); color:var(--text-main); border-radius:5px;">
+                <button type="submit" class="nav-btn" style="width:100%; justify-content:center;" data-i18n="modal-reg-btn">تسجيل</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // --- 1. إعدادات الترجمة الكاملة (عربي / إنجليزي) ---
+        const translations = {
+            ar: {
+                "nav-support": "خدمة العملاء", "nav-login": "تسجيل دخول", "nav-register": "إنشاء حساب جديد",
+                "nav-theme": "الوضع الداكن", "nav-lang": "EN",
+                "hero-name": "حسن مصطفى", "hero-title": "مبرمج مواقع إلكترونية ومهندس تقنية معلومات",
+                "hero-desc": "لدي خبرة عميقة في بناء وتطوير المنصات الرقمية المتكاملة، أمتلك العديد من لغات وتقنيات البرمجة الحديثة التي تمكنني من تحويل الأفكار المعقدة إلى واجهات تفاعلية سلسة وأنظمة قوية.",
+                "skills-title": "لغات البرمجة والتقنيات",
+                "desc-html": "هي حجر الأساس ولغة الهيكلة القياسية لكل مواقع الإنترنت. تمنح الموقع البنية التنظيمية الأساسية عبر توزيع العناصر مثل النصوص، الصور، النوافذ والقوائم، مما يسمح لمحركات البحث بفهم محتوى الصفحات وتصنيفها بشكل دقيق ومهني.",
+                "desc-css": "لغة التصميم والتنسيق المسؤولية عن المظهر البصري الكامل للموقع. تُستخدم لتحديد الألوان، الخطوط، الخلفيات، والتخطيطات المعقدة. تتيح إضافة تأثيرات الحركة المتطورة، التجاوب الكامل مع الهواتف الذكية، وتطبيق واجهات النيون الزجاجية الاحترافية.",
+                "desc-js": "عصب التفاعلية والحيوية في المواقع الحديثة. تُستخدم لبرمجة العمليات والمنطق البرمجي داخل المتصفح، مثل النوافذ المنبثقة، وتغيير الأنماط والألوان حياً بدون إعادة تحميل الصفحة، ومعالجة البيانات وإرسالها واستقبالها ديناميكياً من الخوادم.",
+                "desc-cpp": "من أقوى اللغات البرمجية الهيكلية عالية الأداء. تُستخدم في تطوير الأنظمة المعقدة، محركات الألعاب، وتطبيقات سطح المكتب المتطورة. تمنح المبرمج تحكماً كاملاً في الذاكرة وموارد الجهاز، وهي ركيزة أساسية لفهم هندسة البرمجيات والمنطق البرمجي الصلب.",
+                "team-title": "شركاء النجاح وفريق العمل", "role-designer": "مصممة واجهات UI/UX",
+                "desc-member1": "تمتلك خبرة واسعة في تصميم رحلة المستخدم وبناء الواجهات السلكية (Wireframes) باستخدام Figma، تتقن لغات HTML و CSS لضمان توافق التصاميم مع التطوير.",
+                "role-backend": "مطور خوادم وقواعد بيانات",
+                "desc-member2": "متخصص في بناء البنية التحتية والـ APIs السريعة والمؤمنة. يمتلك مهارات احترافية في التعامل مع لغات C++ و Python و قواعد البيانات لإدارة الأنظمة الكبيرة.",
+                "portfolio-title": "مواقع إلكترونية ملهمة", "comments-title": "آراء وتعليقات الزوار",
+                "holder-name": "اسمك الكريم", "holder-text": "اكتب تعليقك هنا ليراه الجميع...", "btn-comment": "إرسال التعليق",
+                "modal-login-title": "تسجيل الدخول", "modal-login-btn": "دخول", "modal-reg-title": "إنشاء حساب جديد", "modal-reg-btn": "تسجيل"
+            },
+            en: {
+                "nav-support": "Customer Service", "nav-login": "Login", "nav-register": "Register",
+                "nav-theme": "Dark Mode", "nav-lang": "AR",
+                "hero-name": "Hassan Mustafa", "hero-title": "Web Developer & IT Engineer",
+                "hero-desc": "I have deep experience in building and developing integrated digital platforms. I master multiple modern programming languages and technologies that enable me to transform complex ideas into smooth interactive interfaces and robust systems.",
+                "skills-title": "Programming Languages & Tech",
+                "desc-html": "The foundation and standard markup language for all websites. It provides the core structural layout by distributing elements like text, images, and forms, allowing search engines to index content accurately.",
+                "desc-css": "The styling and design language responsible for the entire visual appearance. Used to define colors, fonts, and layouts, it enables advanced animations, responsiveness, and professional cyberpunk glassmorphism effects.",
+                "desc-js": "The core of interactivity in modern websites. Used to program logic inside the browser, handle popups, switch dynamic themes on the fly, and exchange data seamlessly with servers without reloading.",
+                "desc-cpp": "One of the most powerful, high-performance structured programming languages. Used in complex systems, game engines, and desktop apps, giving developers complete control over memory and system architecture.",
+                "team-title": "Success Partners & Team", "role-designer": "UI/UX Designer",
+                "desc-member1": "Extensive experience in wireframing and user experience mapping using Figma. Highly skilled in HTML & CSS to ensure design-to-development fidelity.",
+                "role-backend": "Backend & Database Developer",
+                "desc-member2": "Specialized in building robust, secure infrastructure and APIs. Possesses high-level skills in C++, Python, and database design for enterprise systems.",
+                "portfolio-title": "Inspiring Web Projects", "comments-title": "Visitor Reviews & Comments",
+                "holder-name": "Your Name", "holder-text": "Write your comment here for everyone to see...", "btn-comment": "Post Comment",
+                "modal-login-title": "Login", "modal-login-btn": "Submit", "modal-reg-title": "Register", "modal-reg-btn": "Submit"
+            }
+        };
+
+        let currentLang = 'ar';
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'ar' ? 'en' : 'ar';
+            document.documentElement.lang = currentLang;
+            document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+            
+            // تحديث نصوص العناصر
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[currentLang][key]) el.textContent = translations[currentLang][key];
+            });
+
+            // تحديث نصوص الـ Placeholders
+            document.querySelectorAll('[data-i18n-holder]').forEach(el => {
+                const key = el.getAttribute('data-i18n-holder');
+                if (translations[currentLang][key]) el.placeholder = translations[currentLang][key];
+            });
+        }
+
+        // --- 2. إدارة الوضع الليلي / الفاتح ---
+        function toggleTheme() {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', newTheme);
+            
+            // تحديث نص زر التغيير تلقائياً
+            const themeBtnText = document.querySelector('[data-i18n="nav-theme"]');
+            if (newTheme === 'light') {
+                themeBtnText.textContent = currentLang === 'ar' ? 'الوضع الفاتح' : 'Light Mode';
+            } else {
+                themeBtnText.textContent = currentLang === 'ar' ? 'الوضع الداكن' : 'Dark Mode';
+            }
+        }
+
+        // --- 3. تشغيل النوافذ المنبثقة ---
+        function toggleModal(modalId) {
+            const modal = document.getElementById(modalId);
+            modal.style.display = modal.style.display === 'flex' ? 'none' : 'flex';
+        }
+
+        // إغلاق النافذة عند الضغط خارجها
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = "none";
+            }
+        }
+
+        // --- 4. الربط المباشر بـ واتساب ---
+        function openWhatsApp() {
+            const phoneNumber = "0118944652";
+            const message = encodeURIComponent("مرحباً حسن، قمت بزيارة موقعك الشخصي وأود الاستفسار عن خدماتك البرمجية.");
+            window.open(`https://wa.me/${phoneNumber}?text=${message}`, '_blank');
+        }
+
+        // --- 5. نظام التعليقات المحلي التفاعلي (يُحفظ في الصفحة ويراه الجميع) ---
+        function addComment(e) {
+            e.preventDefault();
+            const nameInput = document.getElementById('commenterName');
+            const textInput = document.getElementById('commentText');
+            const displayArea = document.getElementById('commentsDisplay');
+
+            if (nameInput.value.trim() === "" || textInput.value.trim() === "") return;
+
+            // إنشاء عنصر تعليق جديد هيكلياً
+            const commentDiv = document.createElement('div');
+            commentDiv.classList.add('single-comment');
+            
+            const h4 = document.createElement('h4');
+            h4.textContent = nameInput.value;
+            
+            const p = document.createElement('p');
+            p.style.fontSize = "0.9rem";
+            p.style.color = "var(--text-muted)";
+            p.textContent = textInput.value;
+
+            commentDiv.appendChild(h4);
+            commentDiv.appendChild(p);
+
+            // إدراج التعليق الجديد في الأعلى ليراه أي زائر يتصفح الصفحة حالياً
+            displayArea.insertBefore(commentDiv, displayArea.firstChild);
+
+            // تصفير الخانات بعد الإرسال
+            nameInput.value = "";
+            textInput.value = "";
+        }
+    </script>
+</body>
+</html>
